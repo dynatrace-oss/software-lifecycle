@@ -1,0 +1,12 @@
+[{
+  "keys": ["red", "hat", "coreos"],
+  "tech": "red-hat-openshift"
+},
+{
+  "keys": ["windows", "server"],
+  "tech": "windows"
+},
+{
+  "keys": ["windows", "H24"],
+  "tech": "windows"
+}]

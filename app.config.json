@@ -1,0 +1,48 @@
+{
+  "$schema": "./.dt-app/app.config.schema.json",
+  "environmentUrl": "https://<YOUR_ENVIRONMENT-ID>.apps.dynatrace.com/",
+  "app": {
+    "name": "Software Lifecycle",
+    "version": "1.0.0",
+    "description": "Track End-of-life (EoL) and support dates for all your technologies",
+    "id": "my.software.lifecycle",
+    "scopes": [
+      {
+        "name": "state:app-states:read",
+        "comment": "Allows reading app states"
+      },
+      {
+        "name": "state:app-states:write",
+        "comment": "Allows writing app states"
+      },
+      {
+        "name": "storage:entities:read",
+        "comment": "Allows to read entities"
+      },
+      {
+        "name": "storage:events:read",
+        "comment": "Allows to read events for Hosts Tech Vulnerabilities"
+      },
+      {
+        "name": "storage:events:write",
+        "comment": "Allows to write events for Sending bizesvents to grail"
+      },
+      {
+        "name": "storage:bizevents:read",
+        "comment": "Allows the user to query records from the bizevents table"
+      },
+      {
+        "name": "storage:buckets:read",
+        "comment": "Allows the user to query records from Grail buckets"
+      },
+      {
+        "name": "storage:files:read",
+        "comment": "Allows reading the lookup table that stores EoL data for technologies and operating systems"
+      },
+      {
+        "name": "storage:files:write",
+        "comment": "Allows creating the lookup table for EoL data for technologies and operating systems"
+      }
+    ]
+  }
+}

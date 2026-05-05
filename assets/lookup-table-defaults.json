@@ -1,0 +1,12 @@
+{
+  "Red Hat Enterprise Linux CoreOS 417.94.202411050056-0 (kernel 5.14.0-427.44.1.el9_4.x86_64)": {
+    "cycle": "4.17",
+    "releaseDate": "2024-10-01",
+    "eol": "2026-04-01",
+    "latest": "4.17.40",
+    "latestReleaseDate": "2025-09-24",
+    "lts": false,
+    "support": "2025-05-25",
+    "extendedSupport": false
+  }
+}

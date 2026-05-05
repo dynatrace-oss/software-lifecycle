@@ -1,117 +1,110 @@
-# Repository Template
+# Software Lifecycle
 
-This template is the starting point for new repositories in the `dynatrace-oss` organization.
+A [Dynatrace App](https://developer.dynatrace.com) that tracks **End-of-Life (EoL) and support dates** for operating systems and software technologies running inside your Dynatrace-monitored environment. It helps teams stay ahead of EOL risks before they become compliance or security issues.
 
-Creating a repository in `dynatrace-oss` establishes an ongoing ownership, maintenance, and lifecycle commitment. Before a repository is published or actively used, the owning team must confirm that the repository has clear ownership, appropriate documentation, and the minimum required governance and automation in place.
+---
 
-## Purpose
+## What It Does
 
-Use this template when creating a new repository that will live in `dynatrace-oss`.
+| Feature                  | Description                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| **Coverage Dashboard**   | High-level EoL coverage stats across hosts and process technologies                      |
+| **Process Technologies** | Lists software tech versions discovered in process groups with their EoL status          |
+| **OS Versions**          | Lists OS versions found on monitored hosts with support and EoL dates                    |
+| **EoL Data Table**       | Browsable lookup of all technology and OS EoL entries                                    |
+| **Custom DQL Query**     | Write and run custom Dynatrace Query Language queries against your environment           |
+| **BizEvents**            | Automatically generates Dynatrace business events for expired or soon-to-expire entities |
+| **Auto Refresh**         | Lookup table is refreshed automatically every 3 days when stale or missing               |
 
-This template provides a baseline structure for:
-- repository documentation
-- contribution guidance
-- community health files
-- basic automation
-- ownership and maintenance expectations
+---
 
-## Required actions after repository creation
+## Getting Started
 
-After creating a repository from this template, the owning team must complete the following before the repository is considered ready for active use or publication:
+### Prerequisites
 
-### 1. Replace placeholder content
-Update this README to describe:
-- what the repository contains
-- who it is for
-- how it should be used
-- how contributors can get started
-- any important limitations, prerequisites, or support boundaries
+- **Node.js** `>=22.0.0`
+- Access to a **Dynatrace tenant** with:
+  - All OAuth scopes listed in the [Configuration](#configuration) section
 
-### 2. Confirm repository ownership
-Each repository must have:
-- a primary maintainer, DRI, or owning team
-- a documented support model
-- a `CODEOWNERS` file that reflects the responsible team or maintainers
+### Install
 
-Ownership must remain current over time. Repositories without durable ownership may be subject to review, restriction, or archival.
+```bash
+npm install
+```
 
-### 3. Review inherited community health files
-Some community health files may be inherited from organization defaults. The owning team is responsible for reviewing them and deciding whether repository-specific versions are needed.
+### Run Locally
 
-At minimum, review:
-- `CONTRIBUTING.md`
-- `CODE_OF_CONDUCT.md`
-- `SECURITY.md`
-- `SUPPORT.md`
+You do not need to deploy the app to use it. Running it locally connects to whichever Dynatrace tenant is configured in `app.config.json`.
 
-If the repository has different contribution, security, or support expectations than the organization defaults, add repository-specific versions.
+```bash
+npm run start
+```
 
-### 4. Confirm licensing
-Each repository must include the correct license for its contents. Do not assume the default is always appropriate. Confirm the intended license before publishing. More information on licensing can be found [here](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+This opens the app in your browser with hot reload enabled. All data is fetched live from your configured Dynatrace environment.
 
-### 5. Add or validate baseline automation
-At minimum, the repository should include automation appropriate to its contents. This usually includes:
-- Markdown linting
-- validation for configuration files where applicable
-- dependency update automation
-- any language-specific test or lint workflows needed for the project
+### Deploy to Dynatrace
 
-### 6. Validate publication readiness
-Before making a repository public, confirm that:
-- the repository has a clear purpose
-- ownership is defined
-- required documentation is present
-- the support model is clear
-- secrets are not present
-- branch protection and review expectations are in place where needed
+```bash
+npm run deploy
+```
 
-## Publication and support expectations
+Builds and deploys the app directly to the environment URL in `app.config.json`.
 
-Repositories in `dynatrace-oss` are not automatically considered commercially supported products.
+---
 
-Unless explicitly stated otherwise, maintainers should make support expectations clear in the repository documentation. If a project is community-supported, experimental, internal-only, or provided without official product support, that should be stated plainly in the README and/or `SUPPORT.md`.
+## Configuration
 
-Example language:
+All configuration lives in **`app.config.json`** at the project root. There are no `.env` files — the Dynatrace SDK handles auth context.
 
-> This project is open source and maintained by Dynatrace contributors. It is not covered by standard Dynatrace commercial support unless explicitly stated otherwise.
+Update `environmentUrl` to point at your own tenant before running or deploying.
 
-## Minimum recommended repository contents
+> The app blocks rendering at startup until all required OAuth scopes are confirmed. If any scope is missing, an error screen is shown instead of the app.
 
-The following should usually be present in each repository:
+---
 
-- `README.md`
-- `LICENSE`
-- `CODEOWNERS`
-- `CONTRIBUTING.md` or inherited equivalent
-- `SECURITY.md` or inherited equivalent
-- `SUPPORT.md` or inherited equivalent
-- `AGENTS.md` or inherited equivalent 
-- issue templates
-- pull request template
-- baseline CI workflows
+## Architecture
 
-## Repository lifecycle
+For a detailed breakdown of the data flow and API layer, see [docs/architecture.md](docs/architecture.md).
 
-Creating a repository is the beginning of a lifecycle, not a one-time setup step. Repository owners are expected to maintain the repository over time, including:
-- keeping ownership information current
-- reviewing dependency and automation health
-- responding to contribution and support signals as appropriate
-- archiving or transferring the repository when it is no longer actively maintained or no longer belongs in the organization
+---
 
-## AI assistant guidance
+## Routes
 
-This repository includes repository-level guidance for AI coding assistants:
+The app is served under the base path `/ui`.
 
-- `AGENTS.md` provides repository expectations and review guidance for agent-based coding tools
-- `.github/copilot-instructions.md` provides repository-wide instructions for GitHub Copilot
+| Route                  | Page                         |
+| ---------------------- | ---------------------------- |
+| `/ui/`                 | Coverage Dashboard (default) |
+| `/ui/process-versions` | Process Technology Versions  |
+| `/ui/os-versions`      | Host OS Versions             |
+| `/ui/eol-data`         | EoL Data Table               |
+| `/ui/query`            | Custom DQL Query             |
 
-## Repository Exemplars
+---
 
-Looking for some inspiration? Here are a few Dynatrace Open Source repo examples:
-- (https://github.com/dynatrace-oss/dynatrace-managed-mcp)
-- (https://github.com/dynatrace-oss/hash4j)
-- (https://github.com/dynatrace-oss/kimera)
+## Tech Stack
 
-## Questions
+| Layer                 | Technology                                   |
+| --------------------- | -------------------------------------------- |
+| Framework             | React 18, React Router 7                     |
+| Language              | TypeScript 5.9                               |
+| State & Data Fetching | React Context, TanStack Query 5              |
+| UI Components         | Dynatrace Strato Components + Design Tokens  |
+| Build Tool            | Dynatrace App Toolkit (`dt-app`)             |
+| i18n                  | React-Intl                                   |
+| Backend               | Dynatrace SDK clients (no standalone server) |
 
-For questions about repository setup, lifecycle expectations, or placement in `dynatrace-oss`, contact the [Open Source Program](https://dynatrace.sharepoint.com/sites/DevRel/SitePages/Open-Source-Program-Office.aspx).
+---
+
+## Limitations
+
+- **Platform-locked** — the app runs inside the Dynatrace browser shell. It cannot be deployed as a standalone web server.
+- **Refresh rate-limited** — the lookup table auto-refreshes at most once every 3 days. Manual refresh is always available.
+- **Permission-gated** — the entire UI is blocked until all required OAuth scopes are verified. Missing any scope shows an error instead of the app.
+- **Node.js `>=22.0.0`** required for local development.
+
+---
+
+> **This repository is archived and is no longer maintained.**
+>
+> No bug fixes, feature updates, or pull requests will be accepted. The code is provided as-is for reference only. For supported Dynatrace app development resources, visit the [Dynatrace Developer Portal](https://developer.dynatrace.com).
